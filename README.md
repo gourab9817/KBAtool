@@ -1,7 +1,9 @@
 # Knowledge-Based Search Engine
 
 A sophisticated Retrieval-Augmented Generation (RAG) system that combines vector-based semantic search with multiple large language models to provide intelligent document-based question answering.
-
+## View 
+### Apps functionality
+[![Complete functionalities](https://img.youtube.com/vi/c6D_42jhtY0/0.jpg)](https://youtu.be/jA43X3dOzAE)
 ## Features
 
 - **Multi-LLM Support**: Integrates with OpenAI GPT, Anthropic Claude, and Google Gemini
@@ -95,6 +97,7 @@ Enter questions about your uploaded documents and receive AI-powered answers wit
 - `GET /knowledge-graph` - Generate knowledge graph visualization
 - `POST /generate-doc-art/{id}` - Create visual art from documents
 - `GET /analytics` - Retrieve system analytics and metrics
+
 
 
 
