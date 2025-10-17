@@ -71,13 +71,6 @@ Edit the `.env` file with your API keys:
 ```env
 # Choose your preferred LLM provider
 GOOGLE_API_KEY=your_google_gemini_api_key_here
-OPENAI_API_KEY=your_openai_api_key_here
-ANTHROPIC_API_KEY=your_anthropic_api_key_here
-
-# Set default LLM (google, openai, or anthropic)
-DEFAULT_LLM=google
-```
-
 ## Usage
 
 1. **Start the server**
@@ -103,25 +96,8 @@ Enter questions about your uploaded documents and receive AI-powered answers wit
 - `POST /generate-doc-art/{id}` - Create visual art from documents
 - `GET /analytics` - Retrieve system analytics and metrics
 
-## Technology Stack
 
-- **Backend**: FastAPI, Python 3.8+
-- **Vector Database**: ChromaDB with sentence-transformers
-- **LLM Integration**: OpenAI API, Anthropic API, Google Gemini API
-- **Document Processing**: PyPDF2, python-docx, pytesseract (OCR)
-- **Knowledge Graph**: SpaCy, NetworkX
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Visualization**: Matplotlib, PIL for document art generation
 
-## Performance Features
-
-- Asynchronous processing for document uploads
-- Background task queue for heavy operations
-- Vector similarity search with cosine distance
-- Intelligent chunking with overlap for context preservation
-- Caching and connection pooling for optimal performance
-
-## I used Grok API key to execute this project.You can add your API key in .env file.
 
 
 
