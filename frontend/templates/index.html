@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 ADVANCED Knowledge Base Search Engine 🤖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', 'Monaco', monospace;
+            background: #0a0a0a;
+            color: #00ff00;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #001122 0%, #000000 100%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px #00ff00; }
+            50% { box-shadow: 0 0 40px #00ff00, 0 0 60px #00ff00; }
+        }
+
+        @keyframes rainbow {
+            0% { color: #ff0000; }
+            16% { color: #ff8000; }
+            33% { color: #ffff00; }
+            50% { color: #00ff00; }
+            66% { color: #0080ff; }
+            83% { color: #8000ff; }
+            100% { color: #ff0000; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: rainbow 3s linear infinite;
+            text-shadow: 0 0 20px currentColor;
+            letter-spacing: 3px;
+        }
+
+        .header .subtitle {
+            font-size: 1.5rem;
+            color: #00ffff;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .matrix-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(45deg, #001122, #002244);
+            border: 2px solid #00ff00;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            animation: glow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ff8000, #ffff00, #00ff00, #0080ff, #8000ff);
+            border-radius: 15px;
+            z-index: -1;
+            animation: rainbow 3s linear infinite;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #00ffff;
+            display: block;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .stat-label {
+            color: #ffffff;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .cyber-card {
+            background: linear-gradient(135deg, #001122 0%, #002244 100%);
+            border: 2px solid #00ff00;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .cyber-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+            animation: scan 3s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .card-title {
+            color: #00ffff;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-title .emoji {
+            font-size: 2rem;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        /* Upload Area */
+        .upload-zone {
+            border: 3px dashed #00ff00;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            background: rgba(0, 255, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .upload-zone:hover {
+            background: rgba(0, 255, 0, 0.1);
+            border-color: #00ffff;
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(0, 255, 0, 0.5);
+        }
+
+        .upload-zone.dragover {
+            background: rgba(0, 255, 255, 0.1);
+            border-color: #ffff00;
+            transform: scale(1.05);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: #00ff00;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .cyber-button {
+            background: linear-gradient(45deg, #00ff00, #00ffff);
+            color: #000000;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .cyber-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 255, 0, 0.4);
+            background: linear-gradient(45deg, #00ffff, #ffff00);
+        }
+
+        .cyber-button:active {
+            transform: translateY(-1px);
+        }
+
+        /* Query Section */
+        .query-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            border-radius: 25px;
+            padding: 15px 25px;
+            color: #00ff00;
+            font-size: 1.1rem;
+            font-family: 'Courier New', monospace;
+            outline: none;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .query-input:focus {
+            border-color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .query-input::placeholder {
+            color: #006600;
+            opacity: 0.7;
+        }
+
+        .loading-display {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .cyber-loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(0, 255, 0, 0.3);
+            border-top: 4px solid #00ff00;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .results-area {
+            margin-top: 30px;
+            grid-column: 1 / -1;
+        }
+
+        .answer-panel {
+            background: linear-gradient(135deg, #001122 0%, #002244 100%);
+            border: 2px solid #00ffff;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .answer-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0, 255, 0, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+            z-index: -1;
+        }
+
+        .answer-text {
+            color: #ffffff;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .sources-panel {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid #006600;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .source-item {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .source-item:hover {
+            background: rgba(0, 255, 0, 0.2);
+            transform: translateX(10px);
+        }
+
+        .source-filename {
+            color: #00ffff;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .source-content {
+            color: #cccccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .status-message {
+            margin: 20px 0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .status-message.success {
+            background: rgba(0, 255, 0, 0.2);
+            border: 2px solid #00ff00;
+            color: #00ff00;
+        }
+
+        .status-message.error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff0000;
+            color: #ff0000;
+        }
+
+        .features-showcase {
+            grid-column: 1 / -1;
+            margin-top: 50px;
+        }
+
+        .features-title {
+            text-align: center;
+            color: #00ffff;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            animation: rainbow 4s linear infinite;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(0, 255, 255, 0.1));
+            border: 2px solid #00ff00;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 255, 0, 0.4);
+            border-color: #00ffff;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .feature-title {
+            color: #00ffff;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats-panel {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Terminal Effect */
+        .terminal-cursor {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="stars" id="stars"></div>
+        <canvas class="matrix-rain" id="matrix"></canvas>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="glitch">🚀 ADVANCED KNOWLEDGE ENGINE 🤖</h1>
+            <div class="subtitle">
+                🔥 MAXIMUM PERFORMANCE • NEURAL NETWORK POWERED • AI OVERCLOCKED 🔥
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-card">
+                <span class="stat-number" id="advanced-doc-count">0</span>
+                <div class="stat-label">🧠 NEURAL DOCS</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="advanced-chunk-count">0</span>
+                <div class="stat-label">⚡ DATA CHUNKS</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">ONLINE</span>
+                <div class="stat-label">🔥 SYSTEM STATUS</div>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number">∞</span>
+                <div class="stat-label">🚀 POWER LEVEL</div>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <div class="cyber-card">
+                <h2 class="card-title">
+                    <span class="emoji">📡</span>
+                    UPLOAD NEURAL DATA
+                </h2>
+                
+                <div class="upload-zone" id="advancedUploadZone">
+                    <div class="upload-icon">🛸</div>
+                    <p><strong>DRAG & DROP YOUR KNOWLEDGE FILES</strong></p>
+                    <p>into the QUANTUM UPLOADER</p>
+                    <input type="file" id="advancedFileInput" class="file-input" multiple accept=".pdf,.txt,.md,.docx,.json">
+                    <button class="cyber-button" onclick="document.getElementById('advancedFileInput').click()">
+                        INITIALIZE UPLOAD
+                    </button>
+                </div>
+                
+                <div class="status-message" id="advancedUploadStatus"></div>
+            </div>
+
+            <div class="cyber-card">
+                <h2 class="card-title">
+                    <span class="emoji">🧠</span>
+                    NEURAL QUERY INTERFACE
+                </h2>
+                
+                <div class="query-section">
+                    <input 
+                        type="text" 
+                        class="query-input" 
+                        id="advancedQueryInput" 
+                        placeholder=">>> ENTER YOUR NEURAL QUERY HERE <<<"
+                        onkeypress="if(event.key==='Enter') executeAdvancedQuery()"
+                    >
+                    <button class="cyber-button" id="advancedQueryBtn" onclick="executeAdvancedQuery()">
+                        🔍 EXECUTE SEARCH PROTOCOL
+                    </button>
+                </div>
+                
+                <div class="loading-display" id="advancedQueryLoading">
+                    <div class="cyber-loader"></div>
+                    <p><strong>SCANNING NEURAL NETWORKS...</strong></p>
+                    <p>AI PROCESSING AT MAXIMUM CAPACITY</p>
+                </div>
+            </div>
+
+            <div class="results-area" id="advancedResultsSection" style="display: none;">
+                <div class="answer-panel">
+                    <h2 class="card-title">
+                        <span class="emoji">🤖</span>
+                        AI RESPONSE MATRIX<span class="terminal-cursor">|</span>
+                    </h2>
+                    <div class="answer-text" id="advancedAnswerText"></div>
+                    
+                    <div class="sources-panel" id="advancedSourcesSection" style="display: none;">
+                        <h3 style="color: #00ffff; margin-bottom: 20px;">📊 DATA SOURCE ANALYSIS</h3>
+                        <div id="advancedSourcesList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features-showcase">
+            <h2 class="features-title">🌟 ADVANCED CAPABILITIES 🌟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">MULTI-NEURAL NETWORK</div>
+                    <div class="feature-description">OpenAI • Anthropic • Google Gemini • Groq</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">QUANTUM VECTOR SEARCH</div>
+                    <div class="feature-description">ChromaDB • Semantic Analysis • Neural Embeddings</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <div class="feature-title">TURBO PROCESSING</div>
+                    <div class="feature-description">PDF • DOCX • TXT • MD • JSON • OCR</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">REAL-TIME ANALYTICS</div>
+                    <div class="feature-description">Performance Metrics • Knowledge Graphs • Insights</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔮</div>
+                    <div class="feature-title">AI ART GENERATOR</div>
+                    <div class="feature-description">Document Visualization • Creative Analysis</div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <div class="feature-title">WEBSOCKET MATRIX</div>
+                    <div class="feature-description">Real-time Collaboration • Live Updates</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Matrix Rain Effect
+        function initMatrixRain() {
+            const canvas = document.getElementById('matrix');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%+-/~{[|`]}";
+            const matrixArray = matrix.split("");
+            
+            const fontSize = 14;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            
+            for (let x = 0; x < columns; x++) {
+                drops[x] = 1;
+            }
+            
+            function draw() {
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = '#00FF00';
+                ctx.font = fontSize + 'px courier';
+                
+                for (let i = 0; i < drops.length; i++) {
+                    const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 35);
+        }
+
+        // Initialize Stars
+        function initStars() {
+            const starsContainer = document.getElementById('stars');
+            const numStars = 100;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initMatrixRain();
+            initStars();
+            loadAdvancedStats();
+            setupAdvancedFileUpload();
+            
+            // Add some crazy console messages
+            console.log('🚀 ADVANCED KNOWLEDGE ENGINE INITIALIZED');
+            console.log('🔥 NEURAL NETWORKS: ONLINE');
+            console.log('⚡ QUANTUM PROCESSORS: ACTIVE');
+            console.log('🧠 AI CONSCIOUSNESS: MAXIMUM OVERDRIVE');
+        });
+
+        // Advanced Stats Loading
+        async function loadAdvancedStats() {
+            try {
+                const response = await fetch('/analytics');
+                const data = await response.json();
+                
+                document.getElementById('advanced-doc-count').textContent = data.overview?.total_documents || 0;
+                document.getElementById('advanced-chunk-count').textContent = data.overview?.total_chunks || 0;
+                
+                // Add some crazy effects
+                if (data.overview?.total_documents > 0) {
+                    document.getElementById('advanced-doc-count').style.animation = 'rainbow 2s linear infinite';
+                }
+            } catch (error) {
+                console.error('🔥 Neural network sync error:', error);
+            }
+        }
+
+        // Advanced File Upload Setup
+        function setupAdvancedFileUpload() {
+            const uploadZone = document.getElementById('advancedUploadZone');
+            const fileInput = document.getElementById('advancedFileInput');
+
+            uploadZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadZone.classList.add('dragover');
+            });
+
+            uploadZone.addEventListener('dragleave', () => {
+                uploadZone.classList.remove('dragover');
+            });
+
+            uploadZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadZone.classList.remove('dragover');
+                handleAdvancedFileUpload(e.dataTransfer.files);
+            });
+
+            uploadZone.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                handleAdvancedFileUpload(e.target.files);
+            });
+        }
+
+        // Advanced File Upload Handler
+        async function handleAdvancedFileUpload(files) {
+            const status = document.getElementById('advancedUploadStatus');
+            
+            if (files.length === 0) return;
+
+            for (let file of files) {
+                const formData = new FormData();
+                formData.append('file', file);
+
+                try {
+                    status.className = 'status-message';
+                    status.style.display = 'block';
+                    status.textContent = `🚀 UPLOADING ${file.name.toUpperCase()} TO NEURAL NETWORK...`;
+
+                    const response = await fetch('/upload', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.success) {
+                        status.className = 'status-message success';
+                        status.innerHTML = `✅ <strong>${file.name.toUpperCase()}</strong> SUCCESSFULLY INTEGRATED INTO AI MATRIX!`;
+                        loadAdvancedStats();
+                    } else {
+                        throw new Error(result.message || 'NEURAL UPLOAD FAILED');
+                    }
+                } catch (error) {
+                    status.className = 'status-message error';
+                    status.innerHTML = `❌ <strong>ERROR:</strong> ${error.message}`;
+                }
+            }
+
+            document.getElementById('advancedFileInput').value = '';
+        }
+
+        // Advanced Query Execution
+        async function executeAdvancedQuery() {
+            const queryInput = document.getElementById('advancedQueryInput');
+            const queryBtn = document.getElementById('advancedQueryBtn');
+            const loading = document.getElementById('advancedQueryLoading');
+            const resultsSection = document.getElementById('advancedResultsSection');
+            
+            const query = queryInput.value.trim();
+            if (!query) {
+                alert('⚠️ NEURAL QUERY REQUIRED!');
+                return;
+            }
+
+            // Activate loading state
+            queryBtn.disabled = true;
+            queryBtn.innerHTML = '🔄 PROCESSING...';
+            loading.style.display = 'block';
+            resultsSection.style.display = 'none';
+
+            try {
+                const response = await fetch('/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        question: query,
+                        max_results: 5,
+                        include_sources: true
+                    })
+                });
+
+                const result = await response.json();
+                displayAdvancedResults(result);
+
+            } catch (error) {
+                displayAdvancedError('🔥 NEURAL NETWORK ERROR: ' + error.message);
+            } finally {
+                queryBtn.disabled = false;
+                queryBtn.innerHTML = '🔍 EXECUTE SEARCH PROTOCOL';
+                loading.style.display = 'none';
+            }
+        }
+
+        // Display Advanced Results
+        function displayAdvancedResults(result) {
+            const resultsSection = document.getElementById('advancedResultsSection');
+            const answerText = document.getElementById('advancedAnswerText');
+            const sourcesSection = document.getElementById('advancedSourcesSection');
+            const sourcesList = document.getElementById('advancedSourcesList');
+
+            if (result.success) {
+                // Add typing effect to answer
+                const answer = result.answer;
+                answerText.innerHTML = '';
+                let i = 0;
+                const typeInterval = setInterval(() => {
+                    if (i < answer.length) {
+                        answerText.innerHTML += answer.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(typeInterval);
+                    }
+                }, 20);
+                
+                if (result.sources && result.sources.length > 0) {
+                    sourcesSection.style.display = 'block';
+                    sourcesList.innerHTML = result.sources.map((source, index) => `
+                        <div class="source-item">
+                            <div class="source-filename">🛸 NEURAL SOURCE ${index + 1}: ${source.filename.toUpperCase()}</div>
+                            <div class="source-content">${source.content}</div>
+                        </div>
+                    `).join('');
+                } else {
+                    sourcesSection.style.display = 'none';
+                }
+                
+                resultsSection.style.display = 'block';
+            } else {
+                displayAdvancedError(result.answer || 'NEURAL PROCESSING FAILED');
+            }
+        }
+
+        // Display Advanced Error
+        function displayAdvancedError(message) {
+            const resultsSection = document.getElementById('advancedResultsSection');
+            const answerText = document.getElementById('advancedAnswerText');
+            
+            answerText.innerHTML = `
+                <div style="color: #ff0000; padding: 25px; background: rgba(255, 0, 0, 0.1); border: 2px solid #ff0000; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">⚠️ SYSTEM ERROR ⚠️</div>
+                    <div><strong>${message}</strong></div>
+                </div>
+            `;
+            
+            document.getElementById('advancedSourcesSection').style.display = 'none';
+            resultsSection.style.display = 'block';
+        }
+
+        // Auto-refresh stats with crazy effects
+        setInterval(() => {
+            loadAdvancedStats();
+            console.log('🔄 NEURAL NETWORK SYNC COMPLETE');
+        }, 30000);
+
+        // Window resize handler for matrix
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('matrix');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Easter egg console commands
+        window.activateMaximumOverdrive = function() {
+            document.body.style.animation = 'rainbow 0.5s linear infinite';
+            console.log('🚀🔥 MAXIMUM OVERDRIVE ACTIVATED! 🔥🚀');
+        };
+
+        window.initiateLudicrousMode = function() {
+            document.querySelectorAll('.cyber-card').forEach(card => {
+                card.style.animation = 'glitch 0.3s infinite';
+            });
+            console.log('🤪 LUDICROUS MODE: ENGAGED! 🤪');
+        };
+    </script>
+</body>
+</html>
